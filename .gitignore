@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Kaggle source data
+data/raw/
+kaggle_data/
+
+# Credentials
+.env
+*.pem
+
+# Temporary files
+*.tmp
+*.log
+
+# Trained model files
+*.joblib
