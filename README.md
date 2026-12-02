@@ -1,197 +1,119 @@
 # 🏈 NFL Airborne Coverage Dynamics & Defensive Intelligence
 
-### Advanced Sports Analytics | Python | Machine Learning | Power BI
+**Advanced sports analytics portfolio project | Python · Statistical Analysis · Machine Learning · Power BI**
 
-## 📌 Project Overview
+## Project overview
 
-This project analyzes NFL player movement during the period when the football is in the air after a pass is thrown.
+This project studies selected NFL player trajectories during the post-throw, airborne period of pass plays using the NFL Big Data Bowl 2026 – Analytics dataset (2023 season). The analysis measures how tracked defenders move relative to the recorded ball landing point, examines associations with pass outcomes and coverage context, and evaluates exploratory machine-learning classifiers.
 
-Using NFL Next Gen Stats tracking data from the 2023 season, this project investigates defensive player trajectories, movement efficiency, convergence toward the recorded ball landing point, and relationships between defensive movement patterns and pass outcomes.
+The primary research metric is **net landing-point convergence**:
 
-The goal is to develop interpretable sports analytics metrics and identify patterns that may help explain defensive movement during passing plays.
+`initial distance to landing point − final distance to landing point`
 
-## 🎯 Research Objectives
+A positive value means the defender ended closer to the fixed landing point; a negative value means the defender ended farther away. The normalized version is called the **Defensive Landing-Point Convergence Index (DLCI)** in this project. DLCI is a proposed exploratory metric, not an official NFL statistic.
 
-- Analyze defensive player movement during airborne passes.
-- Measure initial, final and minimum distance to the ball landing point.
-- Develop a Defensive Landing-Point Convergence metric.
-- Compare defensive movement across player positions.
-- Investigate relationships between movement metrics and pass outcomes.
-- Train and evaluate machine learning models.
-- Build interactive sports analytics visualizations.
+## Verified results from the saved notebook
 
-## 📊 Dataset
+| Analysis | Result |
+|---|---:|
+| Tracking weeks processed | 18 |
+| Defensive player-play records | 31,937 |
+| Unique defenders in the defensive subset | 716 |
+| Games represented | 272 |
+| Mean net convergence | 3.145 yards |
+| Median net convergence | 2.360 yards |
+| Records with positive net convergence | 75.26% |
+| Mean closing rate | 2.169 yards/second |
+| Weekly output-to-input metadata match rate | 100% in each of the 18 weeks |
 
-**Source:** NFL Big Data Bowl 2026 – Analytics, hosted on Kaggle.
+These are descriptive results from the notebook's saved outputs. Positive convergence does not by itself indicate a pass breakup, a prevented catch, or successful defensive execution.
 
-**Season:** 2023
+## Pass-outcome comparison
 
-**Data components:**
-- Weekly input tracking files.
-- Weekly output tracking files.
-- Supplementary game and play information.
+| Pass result | Plays | Mean convergence |
+|---|---:|---:|
+| Completed (C) | 8,686 | 2.248 yards |
+| Incomplete (I) | 3,945 | 4.496 yards |
+| Interception (IN) | 335 | 4.466 yards |
 
-The input files contain pre-throw tracking information, while output files provide actual post-throw player coordinates.
+The comparison is descriptive. It does not establish that convergence caused a particular pass outcome.
 
-## 🛠️ Technology Stack
+## Machine-learning evaluation
 
-| Technology | Application |
-|---|---|
-| Python | Main programming language |
-| Pandas | Data processing |
-| NumPy | Numerical calculations |
-| Matplotlib | Data visualization |
-| Scikit-learn | Machine learning |
-| Power BI | Interactive dashboard |
-| Excel | Analytical reporting |
-| Kaggle | Notebook execution |
-| GitHub | Project documentation and source control |
+The notebook aggregates defender movement features to the play level and classifies completed passes versus incomplete passes/interceptions. The split is grouped by game, and grouped cross-validation is used on the training games.
 
-## 🔍 Methodology
+**Held-out test results for Random Forest**
 
-### 1. Data Engineering
-- Multi-week dataset processing.
-- Data-quality validation.
-- Duplicate and missing-value investigation.
-- Player and play identifier matching.
+| Metric | Result |
+|---|---:|
+| ROC-AUC | 0.7151 |
+| Accuracy | 0.6760 |
+| Balanced accuracy | 0.6477 |
+| Precision | 0.7685 |
+| Recall | 0.7338 |
+| F1 score | 0.7507 |
+| PR-AUC | 0.8184 |
 
-### 2. Exploratory Data Analysis
-- Player role distribution.
-- Speed and acceleration distributions.
-- Offensive and defensive movement characteristics.
+Grouped cross-validation ROC-AUC: **0.7110 ± 0.0127** across five valid folds.
 
-### 3. Feature Engineering
+The dummy baseline has ROC-AUC 0.5000 and balanced accuracy 0.5000. Its apparently higher F1 score is driven by predicting the majority class and should not be read as superior model quality.
 
-Developed movement features include:
+**Important:** the model uses post-throw trajectory features. It is a retrospective classification experiment, not a pre-throw or real-time prediction model.
 
-- Initial landing-point distance.
-- Final landing-point distance.
-- Minimum landing-point distance.
-- Net convergence distance.
-- Closing rate.
-- Trajectory length.
-- Path efficiency.
-- Directional alignment.
+## Methods and tools
 
-### 4. Proposed Analytical Metric
+- **Data engineering:** weekly file discovery, metadata joins, validation and one-week-at-a-time processing.
+- **Feature engineering:** initial/final/minimum landing-point distance, net convergence, normalized convergence, closing rate, trajectory length, path efficiency and directional alignment.
+- **Statistical analysis:** pass-outcome summaries and an exploratory Kruskal–Wallis comparison.
+- **Machine learning:** Dummy Classifier, Logistic Regression, Random Forest, game-grouped train/test split, StratifiedGroupKFold and permutation importance.
+- **Reporting:** pandas, NumPy, Matplotlib, scikit-learn, Excel and Power BI Desktop.
 
-**Defensive Landing-Point Convergence Index (DLCI)**
+## Repository contents and artifact status
 
-Net Convergence:
+- [Current analysis notebook](notebookdf7e91c03d%20%281%29.ipynb) — the executed notebook currently stored at the repository root. A cleaner `notebooks/` location is documented in [notebooks/README.md](notebooks/README.md), but the notebook has not yet been moved.
+- [Dashboard folder](dashboard/README.md) — status and instructions for the Power BI deliverable.
+- [Reports folder](reports/README.md) — research-report status.
+- [Visualizations folder](visualizations/README.md) — chart-export status.
+- [Outputs folder](outputs/README.md) — guidance for derived CSV exports.
+- [Python dependencies](requirements.txt).
 
-Initial Distance − Final Distance
+### Artifact status at this revision
 
-Normalized DLCI:
+The existing GitHub repository contains the executed analysis notebook, README, requirements file, `.gitignore`, and a dashboard folder containing a README. The native Power BI `.pbix`, PDF report, exported chart PNGs and derived CSV files were **not present in the repository when it was reviewed**. These files must be uploaded before describing them as published deliverables.
 
-((Initial Distance − Final Distance) / Initial Distance) × 100
+## Reproducing the analysis
 
-Positive values indicate that the defender ended closer to the recorded ball landing point.
+1. Open the notebook in Kaggle.
+2. Attach the NFL Big Data Bowl 2026 – Analytics competition dataset.
+3. Run the notebook cells in order.
+4. The notebook expects competition files under `/kaggle/input` and writes generated artifacts under `/kaggle/working`.
+5. For local execution, adapt the input/output paths and ensure that the dataset is available under its license terms.
 
-This is an exploratory proposed metric, not an official NFL statistic.
+Install dependencies with:
 
-### 5. Machine Learning
-
-Models investigated:
-
-- Logistic Regression.
-- Random Forest.
-- Dummy Classifier baseline.
-
-Evaluation techniques:
-
-- Game-grouped train/test splitting.
-- Grouped cross-validation.
-- Accuracy.
-- Balanced accuracy.
-- Precision and recall.
-- F1 score.
-- ROC-AUC.
-- Permutation feature importance.
-
-### 6. Visualization and Reporting
-
-- Weekly convergence analysis.
-- Defensive position comparison.
-- Player performance rankings.
-- Pass outcome comparisons.
-- Movement trajectory visualization.
-- Model performance analysis.
-- Power BI dashboard.
-
-## 📈 Expected Project Deliverables
-
-- Python analytical notebook.
-- Processed analytical tables.
-- Defensive convergence metrics.
-- Machine learning evaluation.
-- Power BI dashboard.
-- Excel analytical workbook.
-- Research report.
-
-## ⚠️ Research Limitations
-
-1. The convergence metric measures distance to a fixed ball landing point, not separation from a moving receiver.
-2. Output tracking represents selected players rather than necessarily every player on the field.
-3. Positive convergence does not prove a successful defensive play.
-4. Machine learning features use post-throw movement. Therefore, the classifier is retrospective, not a pre-throw prediction model.
-5. Findings should be treated as descriptive and exploratory unless further validation supports stronger claims.
-
-## 📂 Repository Structure
-
-```text
-NFL-Airborne-Defensive-Analytics/
-│
-├── README.md
-├── requirements.txt
-├── .gitignore
-│
-├── notebooks/
-│   └── NFL_Advanced_Analytics.ipynb
-│
-├── dashboard/
-│   ├── NFL_Advanced_Dashboard.pbix
-│   └── dashboard_preview.png
-│
-├── reports/
-│   └── NFL_Advanced_Research_Report.pdf
-│
-├── visualizations/
-│   ├── weekly_convergence.png
-│   ├── position_comparison.png
-│   ├── pass_outcome.png
-│   └── model_comparison.png
-│
-└── outputs/
-    ├── position_comparison.csv
-    ├── player_analysis.csv
-    └── model_performance.csv
+```bash
+pip install -r requirements.txt
 ```
 
-## 🚀 How to Run the Project
+## Research limitations
 
-1. Open the Kaggle notebook.
-2. Attach the NFL Big Data Bowl 2026 Analytics dataset.
-3. Execute the notebook cells in sequence.
-4. Generate the analytical datasets and visualizations.
-5. Import the dashboard workbook into Power BI.
-6. Review the research results and model evaluations.
+1. The metric measures distance to a **fixed ball landing point**, not separation from a moving receiver.
+2. The post-throw output contains selected predicted players, not necessarily every player on the field.
+3. Player-play observations are nested within games and plays; inferential comparisons should account for this dependence.
+4. A statistically significant unadjusted group comparison is not evidence of causation.
+5. The ML task is retrospective because its predictors use post-throw trajectories.
+6. Position, starting distance, flight duration, route, coverage and play context can affect observed convergence.
 
-## 📚 Data Attribution
+## Data attribution and license
 
-Michael Lopez, Tom Bliss, Ally Blake, and Addison Howard.
+Dataset: **NFL Big Data Bowl 2026 – Analytics**, 2023 season, hosted on Kaggle.
 
-NFL Big Data Bowl 2026 – Analytics.
+Competition page: https://www.kaggle.com/competitions/nfl-big-data-bowl-2026-analytics
 
-Dataset source: https://www.kaggle.com/competitions/nfl-big-data-bowl-2026-analytics
+The competition materials identify the dataset license as CC BY-NC 4.0. Attribute the source and comply with the non-commercial and other license conditions. This repository does not include the raw competition CSVs.
 
-Dataset license: Attribution-NonCommercial 4.0 International (CC BY-NC 4.0).
-
-The NFL tracking dataset is subject to its original license. Do not redistribute raw data without complying with its terms.
-
-## 👨‍💻 Project Author
+## Author
 
 **Avinash Vishwakarma**
 
-Aspiring Data Analyst | Python | SQL | Excel | Power BI | Machine Learning
-
-This project is an independent educational sports analytics portfolio project.
+Independent educational portfolio project.
