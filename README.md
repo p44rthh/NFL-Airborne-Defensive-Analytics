@@ -70,7 +70,7 @@ The dummy baseline has ROC-AUC 0.5000 and balanced accuracy 0.5000. Its apparent
 
 ## Repository contents and artifact status
 
-- [Current analysis notebook](notebookdf7e91c03d%20%281%29.ipynb) — the executed notebook currently stored at the repository root. A cleaner `notebooks/` location is documented in [notebooks/README.md](notebooks/README.md), but the notebook has not yet been moved.
+- [Analysis notebook](notebookdf7e91c03d%20%281%29.ipynb) — the executed notebook is stored in the repository root.
 - [Dashboard folder](dashboard/README.md) — status and instructions for the Power BI deliverable.
 - [Reports folder](reports/README.md) — research-report status.
 - [Visualizations folder](visualizations/README.md) — chart-export status.
