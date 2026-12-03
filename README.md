@@ -77,9 +77,11 @@ The dummy baseline has ROC-AUC 0.5000 and balanced accuracy 0.5000. Its apparent
 - [Outputs folder](outputs/README.md) — guidance for derived CSV exports.
 - [Python dependencies](requirements.txt).
 
-### Artifact status at this revision
+### Artifact status
 
-The existing GitHub repository contains the executed analysis notebook, README, requirements file, `.gitignore`, and a dashboard folder containing a README. The native Power BI `.pbix`, PDF report, exported chart PNGs and derived CSV files were **not present in the repository when it was reviewed**. These files must be uploaded before describing them as published deliverables.
+The repository contains the executed analysis notebook, project documentation, Python requirements, and the Power BI dashboard (`dashboard/NFL_Advanced_Defensive_Analytics.pbix`).
+
+The PDF research report, exported chart images, and derived CSV files are not currently included. The raw competition dataset is not uploaded.
 
 ## Reproducing the analysis
 
